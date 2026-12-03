@@ -887,10 +887,12 @@ impl Drop for ValkeyClient {
 /// decouples the TCP dial target (e.g. 127.0.0.1 via port-forward) from the
 /// name the server proves ownership of.
 fn build_tls_connector(certs: &TlsCertData) -> Result<TlsConnector, ValkeyError> {
+    use rustls::pki_types::PrivateKeyDer;
+    use rustls::pki_types::pem::PemObject;
     use rustls::{ClientConfig, RootCertStore};
 
     let mut root_store = RootCertStore::empty();
-    let ca_certs = rustls_pemfile::certs(&mut certs.ca_cert_pem.as_slice())
+    let ca_certs = CertificateDer::pem_slice_iter(certs.ca_cert_pem.as_slice())
         .collect::<Result<Vec<_>, _>>()
         .map_err(|e| ValkeyError::Connection(format!("Failed to parse CA certificate: {}", e)))?;
 
@@ -903,15 +905,14 @@ fn build_tls_connector(certs: &TlsCertData) -> Result<TlsConnector, ValkeyError>
     let config = if let (Some(cert_pem), Some(key_pem)) =
         (&certs.client_cert_pem, &certs.client_key_pem)
     {
-        let client_certs = rustls_pemfile::certs(&mut cert_pem.as_slice())
+        let client_certs = CertificateDer::pem_slice_iter(cert_pem.as_slice())
             .collect::<Result<Vec<CertificateDer<'static>>, _>>()
             .map_err(|e| {
                 ValkeyError::Connection(format!("Failed to parse client certificate: {}", e))
             })?;
 
-        let client_key = rustls_pemfile::private_key(&mut key_pem.as_slice())
-            .map_err(|e| ValkeyError::Connection(format!("Failed to parse client key: {}", e)))?
-            .ok_or_else(|| ValkeyError::Connection("No private key found in PEM".to_string()))?;
+        let client_key = PrivateKeyDer::from_pem_slice(key_pem.as_slice())
+            .map_err(|e| ValkeyError::Connection(format!("Failed to parse client key: {}", e)))?;
 
         ClientConfig::builder()
             .with_root_certificates(root_store)
@@ -1237,5 +1238,70 @@ mod tests {
             after, before,
             "Drop after close must not spawn a second quit task"
         );
+    }
+
+    // Throwaway self-signed P-256 certificate and its PKCS#8 key, generated
+    // only for these tests. Used as both the CA and the client identity.
+    const TEST_CERT_PEM: &str = "\
+-----BEGIN CERTIFICATE-----
+MIIBezCCASGgAwIBAgIUdu1yMQEv/3QTF4SbWr+FQHcVgnMwCgYIKoZIzj0EAwIw
+EjEQMA4GA1UEAwwHdGVzdC1jYTAgFw0yNjEyMDMxOTQwNDJaGA8yMTI2MTEwOTE5
+NDA0MlowEjEQMA4GA1UEAwwHdGVzdC1jYTBZMBMGByqGSM49AgEGCCqGSM49AwEH
+A0IABP98rZ3RQ7lqL7YdfGNTWrBelAKAs8Azal3a/SrXdhQijdpy2s/ZoTtMl2fE
+q5TIE2sAqugZWVXoXwY9angZNmujUzBRMB0GA1UdDgQWBBQoVEhIiyuQa0/sDgqu
+Cp4FY0fBCjAfBgNVHSMEGDAWgBQoVEhIiyuQa0/sDgquCp4FY0fBCjAPBgNVHRMB
+Af8EBTADAQH/MAoGCCqGSM49BAMCA0gAMEUCIQC0P0bOWrCcIMma5FzMolp477gW
+Gxl3nA4U2gB1Ec2GtAIgAuF7UmoJQYTFTL8c9oHtyMMW/y7zsyBW1C6jr4zRfkw=
+-----END CERTIFICATE-----
+";
+    const TEST_KEY_PEM: &str = "\
+-----BEGIN PRIVATE KEY-----
+MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgWqVPb0Xqcak9pYNB
+etM3VbRo1d+M6rI4KUuDsUf1z/KhRANCAAT/fK2d0UO5ai+2HXxjU1qwXpQCgLPA
+M2pd2v0q13YUIo3actrP2aE7TJdnxKuUyBNrAKroGVlV6F8GPWp4GTZr
+-----END PRIVATE KEY-----
+";
+
+    fn tls_data(client: bool) -> TlsCertData {
+        TlsCertData {
+            ca_cert_pem: TEST_CERT_PEM.as_bytes().to_vec(),
+            client_cert_pem: client.then(|| TEST_CERT_PEM.as_bytes().to_vec()),
+            client_key_pem: client.then(|| TEST_KEY_PEM.as_bytes().to_vec()),
+        }
+    }
+
+    fn connector_err(certs: &TlsCertData) -> String {
+        build_tls_connector(certs)
+            .expect_err("expected build_tls_connector to fail")
+            .to_string()
+    }
+
+    #[test]
+    fn test_build_tls_connector_ca_only() {
+        assert!(build_tls_connector(&tls_data(false)).is_ok());
+    }
+
+    #[test]
+    fn test_build_tls_connector_with_client_cert() {
+        assert!(build_tls_connector(&tls_data(true)).is_ok());
+    }
+
+    #[test]
+    fn test_build_tls_connector_rejects_truncated_ca() {
+        let truncated = TEST_CERT_PEM.lines().take(3).collect::<Vec<_>>().join("\n");
+        let certs = TlsCertData {
+            ca_cert_pem: truncated.into_bytes(),
+            ..tls_data(false)
+        };
+        assert!(connector_err(&certs).contains("Failed to parse CA certificate"));
+    }
+
+    #[test]
+    fn test_build_tls_connector_rejects_missing_client_key() {
+        let certs = TlsCertData {
+            client_key_pem: Some(TEST_CERT_PEM.as_bytes().to_vec()),
+            ..tls_data(true)
+        };
+        assert!(connector_err(&certs).contains("Failed to parse client key"));
     }
 }
