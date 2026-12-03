@@ -34,7 +34,7 @@ Invoke this agent when:
 - Preserve error context through call stack
 - Update CRD status conditions on validation errors
 
-### Kubernetes Operator Patterns (kube-rs 2.x)
+### Kubernetes Operator Patterns (kube-rs 5.x)
 
 - Server-side apply: `PatchParams::apply(FIELD_MANAGER).force()`
 - Finalizer pattern for graceful deletion
@@ -46,7 +46,7 @@ Invoke this agent when:
 
 ### Project-Specific Context
 
-- **Rust Version**: 1.92+ (Edition 2024)
+- **Rust Version**: 1.100.1+ (Edition 2024)
 - **kube-rs**: 2.x
 - **Main Files**:
   - `src/controller/cluster_reconciler.rs` - Reconciliation logic

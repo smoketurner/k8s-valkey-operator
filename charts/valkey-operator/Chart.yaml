@@ -2,8 +2,8 @@ apiVersion: v2
 name: valkey-operator
 description: A Kubernetes operator for managing Valkey Clusters
 type: application
-version: 0.1.0
-appVersion: "0.1.0"
+version: 2026.12.1
+appVersion: "2026.12.1"
 kubeVersion: ">=1.35.0-0"
 keywords:
   - kubernetes

@@ -1,13 +1,13 @@
 apiVersion: operators.coreos.com/v1alpha1
 kind: ClusterServiceVersion
 metadata:
-  name: valkey-operator.v0.1.0
+  name: valkey-operator.v2026.12.1
   namespace: placeholder
   annotations:
     capabilities: Full Lifecycle
     categories: "Database"
     repository: https://github.com/smoketurner/k8s-valkey-operator
-    containerImage: ghcr.io/smoketurner/k8s-valkey-operator:v0.1.0
+    containerImage: ghcr.io/smoketurner/k8s-valkey-operator:v2026.12.1
     support: Community
     description: >-
       Manage Valkey clusters on Kubernetes with state-machine-driven
@@ -108,7 +108,7 @@ spec:
 
     See the [project README](https://github.com/smoketurner/k8s-valkey-operator)
     for full configuration reference and operational runbooks.
-  version: 0.1.0
+  version: 2026.12.1
   maturity: alpha
   keywords:
     - valkey
@@ -348,7 +348,7 @@ spec:
                   fsGroup: 1000
                 containers:
                   - name: operator
-                    image: ghcr.io/smoketurner/k8s-valkey-operator:v0.1.0
+                    image: ghcr.io/smoketurner/k8s-valkey-operator:v2026.12.1
                     imagePullPolicy: IfNotPresent
                     ports:
                       - name: health
@@ -405,4 +405,4 @@ spec:
                 terminationGracePeriodSeconds: 10
   relatedImages:
     - name: operator
-      image: ghcr.io/smoketurner/k8s-valkey-operator:v0.1.0
+      image: ghcr.io/smoketurner/k8s-valkey-operator:v2026.12.1

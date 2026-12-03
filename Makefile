@@ -5,7 +5,7 @@ IMG ?= valkey-operator:latest
 NAMESPACE ?= valkey-operator-system
 
 # Operator version (used for the OLM bundle image tag and CSV version).
-VERSION ?= 0.1.0
+VERSION ?= 2026.12.1
 
 # Bundle image configuration. Sibling of the operator image at GHCR.
 BUNDLE_IMG ?= ghcr.io/smoketurner/k8s-valkey-operator-bundle:v$(VERSION)

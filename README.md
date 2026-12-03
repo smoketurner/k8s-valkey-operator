@@ -17,7 +17,7 @@ A production-ready Kubernetes operator for managing [Valkey](https://valkey.io) 
 ### Prerequisites
 
 - Kubernetes 1.35+
-- Rust 1.92+ (for building from source)
+- Rust 1.100.1+ (for building from source)
 - [cert-manager](https://cert-manager.io) installed in the cluster
 - kubectl configured
 
