@@ -13,9 +13,9 @@ This is a **Kubernetes operator for managing Valkey Clusters** built in Rust usi
 | Component | Minimum Version |
 |-----------|-----------------|
 | Rust | 1.100.1+ (Edition 2024) |
-| Kubernetes | 1.36+ |
+| Kubernetes | 1.37+ |
 | kube-rs | 5.x |
-| k8s-openapi | 0.29.x (v1_36) |
+| k8s-openapi | 0.29.x (v1_37) |
 | Valkey | 9.x |
 
 ## Build & Test Commands

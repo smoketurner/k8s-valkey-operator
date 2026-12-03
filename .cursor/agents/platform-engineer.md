@@ -150,7 +150,7 @@ Every feature should make at least one of these journeys easier, not harder.
 
 This is a Kubernetes operator for managing Valkey clusters using:
 - kube-rs 5.x in Rust
-- Target Kubernetes version: 1.35+
+- Target Kubernetes version: 1.37+
 - API Group: `valkey-operator.smoketurner.com`
 - API Version: `v1alpha1`
 

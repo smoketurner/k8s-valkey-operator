@@ -2104,8 +2104,9 @@ async fn verify_statefulset_image(
 
     let current_image = sts
         .spec
+        .template
+        .spec
         .as_ref()
-        .and_then(|s| s.template.spec.as_ref())
         .and_then(|s| s.containers.first())
         .and_then(|c| c.image.as_ref())
         .cloned()

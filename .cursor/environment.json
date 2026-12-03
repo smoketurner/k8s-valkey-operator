@@ -4,7 +4,7 @@
   "language": "rust",
   "framework": "kubernetes-operator",
   "kubernetes": {
-    "minVersion": "1.35",
+    "minVersion": "1.37",
     "apiGroup": "valkey-operator.smoketurner.com",
     "apiVersion": "v1alpha1"
   },

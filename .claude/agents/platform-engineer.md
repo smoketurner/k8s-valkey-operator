@@ -127,7 +127,7 @@ Every feature should make at least one of these journeys easier, not harder.
 
 This is a Kubernetes operator template using:
 - kube-rs 5.x in Rust
-- Target Kubernetes version: 1.35+
+- Target Kubernetes version: 1.37+
 
 When evaluating changes, consider impact on:
 - The resources you manage

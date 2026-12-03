@@ -4,7 +4,7 @@ description: A Kubernetes operator for managing Valkey Clusters
 type: application
 version: 2026.12.1
 appVersion: "2026.12.1"
-kubeVersion: ">=1.35.0-0"
+kubeVersion: ">=1.37.0-0"
 keywords:
   - kubernetes
   - operator

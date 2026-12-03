@@ -97,7 +97,7 @@ spec:
     * **cert-manager** must be installed in the cluster. The operator
       generates `Certificate` resources for each cluster and reads them back
       to populate the `TLSReady` condition.
-    * **Kubernetes 1.35+** for the CRD features (CEL validation, scale
+    * **Kubernetes 1.37+** for the CRD features (CEL validation, scale
       subresource paths) the operator relies on.
 
     ## Getting started
@@ -133,7 +133,7 @@ spec:
   icon:
     - mediatype: image/svg+xml
       base64data: PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDEwMCAxMDAiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMTYiIGZpbGw9IiMwRjRDNzUiLz48dGV4dCB4PSI1MCIgeT0iNjgiIGZvbnQtc2l6ZT0iNTYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmaWxsPSIjRkZGRkZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+VjwvdGV4dD48L3N2Zz4=
-  minKubeVersion: 1.35.0
+  minKubeVersion: 1.37.0
   installModes:
     - type: OwnNamespace
       supported: true
