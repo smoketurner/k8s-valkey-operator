@@ -106,7 +106,7 @@ impl ResourceAssertions {
     ) -> Result<StatefulSet, AssertionError> {
         let sts: StatefulSet = self.resource_exists(name).await?;
 
-        let replicas = sts.spec.as_ref().and_then(|s| s.replicas).unwrap_or(0);
+        let replicas = sts.spec.replicas.unwrap_or(0);
 
         if replicas != expected_replicas {
             return Err(AssertionError::ReplicaMismatch {
@@ -217,11 +217,7 @@ pub async fn assert_statefulset_replicas(
         .await
         .unwrap_or_else(|e| panic!("Failed to get StatefulSet {}/{}: {}", namespace, name, e));
 
-    let actual_replicas = statefulset
-        .spec
-        .as_ref()
-        .and_then(|s| s.replicas)
-        .unwrap_or(0);
+    let actual_replicas = statefulset.spec.replicas.unwrap_or(0);
 
     assert_eq!(
         actual_replicas, expected_replicas,
@@ -238,11 +234,7 @@ pub async fn assert_statefulset_ready(client: Client, namespace: &str, name: &st
         .await
         .unwrap_or_else(|e| panic!("Failed to get StatefulSet {}/{}: {}", namespace, name, e));
 
-    let desired = statefulset
-        .spec
-        .as_ref()
-        .and_then(|s| s.replicas)
-        .unwrap_or(1);
+    let desired = statefulset.spec.replicas.unwrap_or(1);
 
     let ready = statefulset
         .status

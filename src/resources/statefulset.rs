@@ -64,7 +64,7 @@ pub fn generate_statefulset(resource: &ValkeyCluster) -> StatefulSet {
             owner_references: Some(vec![owner_reference(resource)]),
             ..Default::default()
         },
-        spec: Some(StatefulSetSpec {
+        spec: StatefulSetSpec {
             replicas: Some(replicas),
             service_name: Some(headless_service_name(resource)),
             selector: LabelSelector {
@@ -85,7 +85,7 @@ pub fn generate_statefulset(resource: &ValkeyCluster) -> StatefulSet {
                 None
             },
             ..Default::default()
-        }),
+        },
         ..Default::default()
     }
 }
@@ -897,7 +897,7 @@ mod tests {
         assert_eq!(sts.metadata.name, Some("my-cluster".to_string()));
         assert_eq!(sts.metadata.namespace, Some("default".to_string()));
 
-        let spec = sts.spec.unwrap();
+        let spec = sts.spec;
         assert_eq!(spec.replicas, Some(6)); // 3 masters + 3 replicas
         assert_eq!(spec.service_name, Some("my-cluster-headless".to_string()));
         assert_eq!(spec.pod_management_policy, Some("Parallel".to_string()));

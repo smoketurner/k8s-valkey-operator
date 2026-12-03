@@ -15,7 +15,7 @@ This is a **Kubernetes operator for managing Valkey Clusters** built in Rust usi
 - **API Version**: `v1alpha1`
 - **Kinds**: `ValkeyCluster`, `ValkeyUpgrade`
 - **Short Name**: `vc` (for ValkeyCluster)
-- **Minimum Kubernetes Version**: 1.35+
+- **Minimum Kubernetes Version**: 1.37+
 - **Minimum Rust Version**: 1.92+ (Edition 2024)
 - **Valkey Version**: 9.x
 

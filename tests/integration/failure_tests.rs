@@ -209,19 +209,13 @@ async fn test_statefulset_replica_correction() {
     let sts = wait_for_condition(
         &sts_api,
         "sts-correct-test",
-        |s| {
-            s.spec
-                .as_ref()
-                .and_then(|spec| spec.replicas)
-                .map(|r| r == 3)
-                .unwrap_or(false)
-        },
+        |s| s.spec.replicas.map(|r| r == 3).unwrap_or(false),
         LONG_TIMEOUT,
     )
     .await
     .expect("StatefulSet should be corrected to 3 replicas");
 
-    let replicas = sts.spec.as_ref().and_then(|s| s.replicas).unwrap_or(0);
+    let replicas = sts.spec.replicas.unwrap_or(0);
     assert_eq!(replicas, 3, "StatefulSet should have 3 replicas");
 
     // Wait for cluster to be operational

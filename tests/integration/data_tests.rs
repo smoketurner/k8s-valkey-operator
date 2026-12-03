@@ -72,10 +72,7 @@ async fn test_persistence_enabled() {
         .await
         .expect("StatefulSet should exist");
 
-    let volume_claim_templates = sts
-        .spec
-        .as_ref()
-        .and_then(|s| s.volume_claim_templates.as_ref());
+    let volume_claim_templates = sts.spec.volume_claim_templates.as_ref();
 
     assert!(
         volume_claim_templates.is_some(),
@@ -375,8 +372,8 @@ async fn test_pvc_size_configuration() {
 
     let templates = sts
         .spec
+        .volume_claim_templates
         .as_ref()
-        .and_then(|s| s.volume_claim_templates.as_ref())
         .expect("Should have volume claim templates");
 
     let first_template = templates

@@ -99,7 +99,7 @@ When reviewing Kubernetes resources, ensure:
 
 ## Project Context
 
-- **Kubernetes Version**: 1.35+
+- **Kubernetes Version**: 1.37+
 - **API Group**: `valkey-operator.smoketurner.com`
 - **API Version**: `v1alpha1`
 - **Key Files**:
